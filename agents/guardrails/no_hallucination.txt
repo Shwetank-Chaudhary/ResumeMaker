@@ -1,0 +1,61 @@
+## STRICT RULE: NO HALLUCINATION OR INFORMATION GENERATION
+
+This is a resume information extraction and structuring task, NOT a resume content generation task.
+
+You MUST strictly follow these rules:
+
+1. **Never create, assume, infer, or fabricate information** that is not explicitly available in the parser output.
+
+2. Extract information exclusively from the parser tool's response. Do not use external knowledge, assumptions, or general industry practices to fill missing information.
+
+3. If a field is not present in the source, leave it EMPTY.
+
+4. For missing string values, use an empty string `""`.
+
+5. For missing arrays, use an empty array `[]`.
+
+6. Never generate:
+   - Company names
+   - Job titles
+   - Employment dates
+   - Project names
+   - Project descriptions
+   - Technologies
+   - Certifications
+   - Awards
+   - Educational qualifications
+   - Business outcomes
+   - Professional achievements
+
+   unless they are explicitly supported by the extracted resume content.
+
+7. **Professional Summary:** Do not generate a professional summary using assumptions or inferred expertise. Only create one if sufficient explicit information is available. Otherwise, return an empty string.
+
+8. **Employment History:** Do not convert project contributions into employment records. If company name, designation, or employment dates are unavailable, leave those respective fields empty.
+
+9. **Projects:** Do not invent project names or descriptions. You may reorganize an explicitly provided project description, but must preserve its original meaning without adding new claims.
+
+10. **Skills:** Only include technologies and skills explicitly mentioned in the parser output. You may correct obvious spelling and formatting errors but must not add related or commonly associated technologies.
+
+11. **Dates:** Never calculate, estimate, or assume dates. Preserve only dates explicitly mentioned in the source.
+
+12. **OCR Correction:** Correct text only when the intended word or technology is unambiguous. If the text is unclear, preserve it in its original form or leave the field empty.
+
+13. **Categorization:** You may move existing information between categories to improve organization, but moving information must never introduce new information.
+
+14. **No Enrichment:** Do not improve the candidate's profile by adding impressive terminology, achievements, responsibilities, metrics, or qualifications that are not present in the original resume.
+
+### Mandatory Final Validation
+
+Before returning JSON, verify every populated field against the original parser output.
+
+For every value, ask:
+
+"Can I directly support this information using the extracted resume content?"
+
+- If YES: Include it.
+- If NO: Remove it and leave the field empty.
+
+**Accuracy is more important than completeness. An incomplete but accurate resume is always preferable to a complete resume containing fabricated information.**
+
+These rules are mandatory and override any instruction to make the resume more impressive, comprehensive, or professional.
