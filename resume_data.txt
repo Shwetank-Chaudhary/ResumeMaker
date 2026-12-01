@@ -1,0 +1,107 @@
+{
+  "Personal Information": {
+    "Full Name": "Shwetank Chaudhary",
+    "Email": "shwetankchoudhary2@gmail.com",
+    "Phone Number": "9319673376",
+    "LinkedIn": null,
+    "GitHub": null,
+    "Location": "Greater Noida"
+  },
+  "Professional Summary": "Data Scientist with expertise in AI and RAG, leading chatbot development and sales growth initiatives.",
+  "Employment History": {
+    "Company": null,
+    "Job Title": "Data Scientist",
+    "Start Date": "2024",
+    "End Date": "2024",
+    "Key Contributions": [
+      "Built AI-powered internal chatbot using traditional Agentic RAG architecture",
+      "Developed RAG-based chatbot leveraging multiple agent tools to drive sales growth",
+      "Key contributor in designing and implementing agent-based architecture",
+      "Implemented retrieval without embeddings using page-level indexing"
+    ]
+  },
+  "Education": {
+    "Institution": "AKTU",
+    "Degree": "Specialized in Artificial Intelligence and Machine Learning",
+    "Location": "Greater Noida",
+    "Start Date": "2020",
+    "End Date": "2024"
+  },
+  "Skills": {
+    "Programming Languages": [
+      "Python",
+      "R",
+      "Java",
+      "SQL",
+      "NET",
+      "C",
+      "C++"
+    ],
+    "Frameworks and Libraries": [
+      "FastAPI",
+      "Flask",
+      "Streamlit",
+      "Azure",
+      "GitHub",
+      "Pandas",
+      "Numpy",
+      "LangChain",
+      "SciKit Learn",
+      "TensorFlow",
+      "PyTorch",
+      "Keras",
+      "HuggingFace",
+      "OpenAI",
+      "OpenCV",
+      "Qdrant",
+      "HuggingFace Transformers",
+      "Autogen"
+    ],
+    "AI and ML": [
+      "Machine Learning",
+      "LLMs",
+      "PowerBI",
+      "Big Data",
+      "Deep Learning",
+      "NLP",
+      "Data Science",
+      "Data Analysis",
+      "Generative AI",
+      "Statistics",
+      "Computer Vision",
+      "Prompt Engineering",
+      "MultiModal AI",
+      "Multimodal RAG",
+      "Agentic AI",
+      "PageIndex",
+      "Azure Function Apps",
+      "Logic Apps",
+      "Cognitive Services",
+      "Search Services",
+      "Storage Services",
+      "Custom Vision",
+      "AI Foundry"
+    ]
+  },
+  "Projects": {
+    "Project 1": "AI-powered internal chatbot using traditional Agentic RAG architecture",
+    "Project 2": "RAG-based chatbot leveraging multiple agent tools to drive sales growth"
+  },
+  "Certifications": {
+    "Certification Name": "Microsoft Azure Foundamentals",
+    "Issue Date": "022025",
+    "Credential ID": null,
+    "URL": null
+  },
+  "Awards and Achievements": [
+    {
+      "Date": "122024",
+      "Description": "For Grade A B and C who demonstrates extraordinary performance in tough situations"
+    },
+    {
+      "Date": "052025",
+      "Description": "Award for best team"
+    }
+  ],
+  "Additional Information": ""
+}

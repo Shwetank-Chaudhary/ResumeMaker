@@ -1,6 +1,9 @@
 from fastapi import APIRouter, Response
 from shared import root_dir
 from agents import run_parser
+import os
+import json
+import logging
 
 doc_router = APIRouter()
 
@@ -13,7 +16,6 @@ def health():
 
 @doc_router.get("/all_resumes")
 def viewResumes():
-    import os
 
     file_names  = os.listdir(path = f"""{root_dir}\\docs""")
 
@@ -27,13 +29,23 @@ async def parse_info(resume_id : str):
             500
         )
 
-    try:
-        response = await run_parser(
-            resume_id= resume_id
-        )
-        return response
-    except  Exception as e:
-        return Response(
-            f"Kuch toh garbad hai daya .... \nThe Garbad: {e}",
-            502
-        )
+    # try:
+    is_exists = os.path.exists(f"{root_dir}\\.memory\\{resume_id.split('.')[0]}.json")
+    logging.info(f"Checking if the parsed data exists in memory: {is_exists}")
+    if is_exists:
+        with open(f"{root_dir}\\.memory\\{resume_id.split('.')[0]}.json", "r") as f:
+            return json.loads(f.read())
+        
+    response = await run_parser(
+        resume_id= resume_id
+    )
+
+    with open(f"{root_dir}\\.memory\\{resume_id.split('.')[0]}.json", "w", encoding = "utf-8") as f:
+        f.write(json.dumps(response))
+
+    return response
+    # except  Exception as e:
+    #     return Response(
+    #         f"Kuch toh garbad hai daya .... \nThe Garbad: {e}",
+    #         502
+    #     )
